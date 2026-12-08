@@ -248,7 +248,7 @@ function renderCards(box, gm) {
     const copiar = async (fn, ok) => toast((await fn()) ? ok : "Não consegui copiar.");
     box.append(h("div", { class: "item" },
       thumb(it.img, () => verLocal(it)),
-      h("div", { class: "info" }, h("b", {}, it.nome), h("small", {}, `${it.tipo} · Uso: ${it.uso || "—"} · Peso ${fmt(it.peso)}`)),
+      h("div", { class: "info" }, h("b", {}, it.nome), h("small", {}, `${it.tipo} · ${it.uso || "—"} · Peso ${fmt(it.peso)}`)),
       desc,
       h("div", { class: "acoes" },
         btn("Copiar nome", "p", () => copiar(() => copiarTexto(it.nome), "Nome copiado!")),
