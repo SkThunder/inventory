@@ -225,7 +225,7 @@ function renderBanco() {
     const naLista = lista.some(l => l.id === it.id);
     box.append(h("div", { class: "item" },
       thumb(it.img, () => verLocal(it)),
-      h("div", { class: "info" }, h("b", {}, it.nome), h("small", {}, `${it.tipo} · Uso: ${it.uso || "—"} · Peso ${fmt(it.peso)}`)),
+      h("div", { class: "info" }, h("b", {}, it.nome), h("small", {}, `${it.tipo} · ${it.uso || "—"} · Peso ${fmt(it.peso)}`)),
       h("div", { class: "acoes" },
         btn("Anunciar", "p", () => anunciar(it)),
         btn(naLista ? "Na lista ✓" : "Mostrar na lista", naLista ? "on" : "", () => alternarLista(it)),
