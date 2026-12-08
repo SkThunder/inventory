@@ -62,7 +62,7 @@ $("#nome").textContent = dados.nome || "";
 $("#desc").innerHTML = sanitize(dados.descricao || "");
 const partes = [];
 if (dados.tipo) partes.push(dados.tipo);
-if (dados.uso) partes.push("Uso: " + dados.uso);
+if (dados.uso) partes.push(dados.uso);
 if (dados.peso !== undefined && dados.peso !== null) partes.push("Peso " + String(dados.peso).replace(".", ","));
 $("#meta").textContent = partes.join("  ·  ");
 
