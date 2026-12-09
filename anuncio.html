@@ -81,22 +81,28 @@ if (new URLSearchParams(location.search).get("som") === "1") {
   som.play().catch(() => addEventListener("pointerdown", () => som.play().catch(() => {}), { once: true }));
 }
 
+
 /* ---- fechar ---- */
 let fechado = false;
 
-function fechar(automatico = false) {
+async function fechar(automatico = false) {
   if (fechado) return;
   fechado = true;
 
   if (automatico) {
-    const somSaida = new Audio("./saida.mp3?v=1");
-    somSaida.volume = 0.8;
-    somSaida.play().catch(() => {});
+    try {
+      await OBR.broadcast.sendMessage("inventario-saida-som", {});
+    } catch (e) {}
   }
 
-  OBR.modal.close(MODAL_ANUNCIO).catch(() => {});
+  try {
+    await OBR.modal.close(MODAL_ANUNCIO);
+  } catch (e) {}
 }
-$("#x").onclick = fechar;
+
+// Fechar manualmente não toca o som de saída
+$("#x").onclick = () => fechar();
+
 $("#ov").addEventListener("click", e => {
   if (lupa) return;
   if (!e.target.closest(".holo") && !e.target.closest("#desc") && !e.target.closest("#tools") && e.target.id !== "nome") fechar();
