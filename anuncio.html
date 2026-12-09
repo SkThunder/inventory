@@ -83,8 +83,17 @@ if (new URLSearchParams(location.search).get("som") === "1") {
 
 /* ---- fechar ---- */
 let fechado = false;
-function fechar() {
-  if (fechado) return; fechado = true;
+
+function fechar(automatico = false) {
+  if (fechado) return;
+  fechado = true;
+
+  if (automatico) {
+    const somSaida = new Audio("./saida.mp3?v=1");
+    somSaida.volume = 0.8;
+    somSaida.play().catch(() => {});
+  }
+
   OBR.modal.close(MODAL_ANUNCIO).catch(() => {});
 }
 $("#x").onclick = fechar;
@@ -142,7 +151,7 @@ for (const el of [imgBox, $("#desc"), $("#tools")]) {
   if (!sobre && !lupa) decorrido += agora - ultimo;
   ultimo = agora;
   prog.style.transform = `scaleX(${Math.max(0, 1 - decorrido / DURACAO)})`;
-  if (decorrido >= DURACAO) return fechar();
+  if (decorrido >= DURACAO) return fechar(true);
   requestAnimationFrame(tick);
 })(performance.now());
 
