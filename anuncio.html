@@ -406,8 +406,10 @@ for (const el of [
 
   // Inicia o som 500 ms antes do fim da contagem.
   if (decorrido >= DURACAO - ANTECEDENCIA_SAIDA) {
-    return fechar(true);
-  }
+  prog.style.transition = `transform ${ANTECEDENCIA_SAIDA}ms linear`;
+  prog.style.transform = "scaleX(0)";
+  return fechar(true);
+}
 
   requestAnimationFrame(tick);
 })(performance.now());
