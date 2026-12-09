@@ -35,7 +35,9 @@ OBR.onReady(() => {
       som.currentTime = 0;
       await som.play();
       tocou = true;
-    } catch (e) {}
+    } catch (e) {
+      console.error("[Inventário] Erro no som de entrada:", e);
+    }
 
     try {
       await OBR.modal.close(MODAL_ANUNCIO);
@@ -51,10 +53,17 @@ OBR.onReady(() => {
 
   // Recebe o aviso de que o anúncio terminou e toca o som de saída
   OBR.broadcast.onMessage(CH_SAIDA, async () => {
+    console.log("[Inventário] Aviso de som de saída recebido.");
+
     try {
+      somSaida.pause();
       somSaida.currentTime = 0;
       await somSaida.play();
-    } catch (e) {}
+
+      console.log("[Inventário] Som de saída reproduzido.");
+    } catch (e) {
+      console.error("[Inventário] Erro ao reproduzir som de saída:", e);
+    }
   });
 
 });
