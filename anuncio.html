@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -54,20 +55,27 @@ import OBR from "https://esm.sh/@owlbear-rodeo/sdk@3";
 import { MODAL_ANUNCIO, sanitize, holoHTML, initHolo } from "./shared.js";
 
 const $ = s => document.querySelector(s);
-const DURACAO = 8000; // tempo na tela, em milissegundos
+const DURACAO = 8000;
 let dados = {};
-try { dados = JSON.parse(new URLSearchParams(location.search).get("d") || "{}"); } catch (e) {}
+
+try {
+  dados = JSON.parse(new URLSearchParams(location.search).get("d") || "{}");
+} catch (e) {}
 
 $("#nome").textContent = dados.nome || "";
 $("#desc").innerHTML = sanitize(dados.descricao || "");
+
 const partes = [];
 if (dados.tipo) partes.push(dados.tipo);
 if (dados.uso) partes.push(dados.uso);
-if (dados.peso !== undefined && dados.peso !== null) partes.push("Peso " + String(dados.peso).replace(".", ","));
+if (dados.peso !== undefined && dados.peso !== null) {
+  partes.push("Peso " + String(dados.peso).replace(".", ","));
+}
 $("#meta").textContent = partes.join("  ·  ");
 
 const imgBox = $("#img");
 const temImg = dados.img && /^https?:\/\//.test(dados.img);
+
 if (temImg) {
   imgBox.innerHTML = holoHTML(dados.img);
   initHolo(imgBox.querySelector(".holo"));
@@ -78,9 +86,13 @@ if (temImg) {
 if (new URLSearchParams(location.search).get("som") === "1") {
   const som = new Audio("anuncio.mp3");
   som.volume = 0.8;
-  som.play().catch(() => addEventListener("pointerdown", () => som.play().catch(() => {}), { once: true }));
-}
 
+  som.play().catch(() => {
+    addEventListener("pointerdown", () => {
+      som.play().catch(() => {});
+    }, { once: true });
+  });
+}
 
 /* ---- fechar ---- */
 let fechado = false;
@@ -90,14 +102,21 @@ async function fechar(automatico = false) {
   fechado = true;
 
   if (automatico) {
+    console.log("[Inventário] Enviando aviso de som de saída.");
+
     try {
       await OBR.broadcast.sendMessage("inventario-saida-som", {});
-    } catch (e) {}
+      console.log("[Inventário] Aviso enviado.");
+    } catch (e) {
+      console.error("[Inventário] Erro ao enviar aviso:", e);
+    }
   }
 
   try {
     await OBR.modal.close(MODAL_ANUNCIO);
-  } catch (e) {}
+  } catch (e) {
+    console.error("[Inventário] Erro ao fechar anúncio:", e);
+  }
 }
 
 // Fechar manualmente não toca o som de saída
@@ -105,32 +124,62 @@ $("#x").onclick = () => fechar();
 
 $("#ov").addEventListener("click", e => {
   if (lupa) return;
-  if (!e.target.closest(".holo") && !e.target.closest("#desc") && !e.target.closest("#tools") && e.target.id !== "nome") fechar();
+
+  if (
+    !e.target.closest(".holo") &&
+    !e.target.closest("#desc") &&
+    !e.target.closest("#tools") &&
+    e.target.id !== "nome"
+  ) {
+    fechar();
+  }
 });
 
 /* ---- lupa ---- */
 let lupa = false, zoom = 2.5;
 const lente = $("#lente");
-const mostrarZoom = () => { $("#zlabel").textContent = "×" + zoom.toFixed(1).replace(".", ","); };
-function setZoom(z) { zoom = Math.min(8, Math.max(1.5, z)); mostrarZoom(); }
+
+const mostrarZoom = () => {
+  $("#zlabel").textContent = "×" + zoom.toFixed(1).replace(".", ",");
+};
+
+function setZoom(z) {
+  zoom = Math.min(8, Math.max(1.5, z));
+  mostrarZoom();
+}
+
 function setLupa(on) {
   lupa = on;
   $("#ov").classList.toggle("lupa", on);
   $("#lupa").classList.toggle("on", on);
-  for (const id of ["zl-menos-wrap", "zlabel", "zl-mais-wrap"]) $("#" + id).hidden = !on;
-  lente.style.display = "none"; mostrarZoom();
+
+  for (const id of ["zl-menos-wrap", "zlabel", "zl-mais-wrap"]) {
+    $("#" + id).hidden = !on;
+  }
+
+  lente.style.display = "none";
+  mostrarZoom();
 }
+
 $("#lupa").onclick = () => setLupa(!lupa);
 $("#zm").onclick = () => setZoom(zoom / 1.25);
 $("#zp").onclick = () => setZoom(zoom * 1.25);
+
 imgBox.addEventListener("pointermove", e => {
   if (!lupa) return;
+
   const base = imgBox.querySelector(".h-base");
   const r = base.getBoundingClientRect();
   const x = e.clientX - r.left, y = e.clientY - r.top;
-  if (x < 0 || y < 0 || x > r.width || y > r.height) { lente.style.display = "none"; return; }
+
+  if (x < 0 || y < 0 || x > r.width || y > r.height) {
+    lente.style.display = "none";
+    return;
+  }
+
   const S = lente.offsetWidth, meio = lente.clientWidth / 2;
-  const subir = e.pointerType === "touch" ? S / 2 + 60 : 0; // no toque, a lupa fica acima do dedo
+  const subir = e.pointerType === "touch" ? S / 2 + 60 : 0;
+
   lente.style.display = "block";
   lente.style.left = (e.clientX - S / 2) + "px";
   lente.style.top = (e.clientY - S / 2 - subir) + "px";
@@ -138,26 +187,42 @@ imgBox.addEventListener("pointermove", e => {
   lente.style.backgroundSize = `${r.width * zoom}px ${r.height * zoom}px`;
   lente.style.backgroundPosition = `${meio - x * zoom}px ${meio - y * zoom}px`;
 });
-imgBox.addEventListener("pointerleave", () => { lente.style.display = "none"; });
+
+imgBox.addEventListener("pointerleave", () => {
+  lente.style.display = "none";
+});
+
 imgBox.addEventListener("wheel", e => {
   if (!lupa) return;
+
   e.preventDefault();
   setZoom(zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
 }, { passive: false });
 
-/* ---- contagem regressiva (pausa ao mexer no item ou usar a lupa) ---- */
+/* ---- contagem regressiva ---- */
 const prog = $("#prog");
 let decorrido = 0, ultimo = performance.now(), sobre = false;
+
 for (const el of [imgBox, $("#desc"), $("#tools")]) {
   el.addEventListener("pointerenter", () => sobre = true);
   el.addEventListener("pointerleave", () => sobre = false);
 }
+
 (function tick(agora) {
   if (fechado) return;
-  if (!sobre && !lupa) decorrido += agora - ultimo;
+
+  if (!sobre && !lupa) {
+    decorrido += agora - ultimo;
+  }
+
   ultimo = agora;
+
   prog.style.transform = `scaleX(${Math.max(0, 1 - decorrido / DURACAO)})`;
-  if (decorrido >= DURACAO) return fechar(true);
+
+  if (decorrido >= DURACAO) {
+    return fechar(true);
+  }
+
   requestAnimationFrame(tick);
 })(performance.now());
 
