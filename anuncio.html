@@ -56,6 +56,7 @@ import { MODAL_ANUNCIO, sanitize, holoHTML, initHolo } from "./shared.js";
 
 const $ = s => document.querySelector(s);
 const DURACAO = 8000;
+const ANTECEDENCIA_SAIDA = 500;
 let dados = {};
 
 try {
@@ -106,15 +107,27 @@ async function fechar(automatico = false) {
 
     try {
       await OBR.broadcast.sendMessage(
-  "inventario-saida-som",
-  {},
-  { destination: "LOCAL" }
-);
+        "inventario-saida-som",
+        {},
+        { destination: "LOCAL" }
+      );
+
       console.log("[Inventário] Aviso enviado.");
+
+      // Aguarda meio segundo para o som começar antes de fechar.
+      await new Promise(resolve => setTimeout(resolve, ANTECEDENCIA_SAIDA));
+
     } catch (e) {
       console.error("[Inventário] Erro ao enviar aviso:", e);
     }
   }
+
+  try {
+    await OBR.modal.close(MODAL_ANUNCIO);
+  } catch (e) {
+    console.error("[Inventário] Erro ao fechar anúncio:", e);
+  }
+}
 
   try {
     await OBR.modal.close(MODAL_ANUNCIO);
@@ -223,7 +236,7 @@ for (const el of [imgBox, $("#desc"), $("#tools")]) {
 
   prog.style.transform = `scaleX(${Math.max(0, 1 - decorrido / DURACAO)})`;
 
-  if (decorrido >= DURACAO) {
+  if (decorrido >= DURACAO - ANTECEDENCIA_SAIDA) {
     return fechar(true);
   }
 
