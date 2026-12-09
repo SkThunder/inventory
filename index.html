@@ -391,7 +391,7 @@ $("#cris-tam").onclick = () => {
 };
 $("#cris-aba").href = CRIS_URL;
 $("#som-btn").onclick = async () => {
-  const a = new Audio("anuncio.mp3"); a.volume = 0.5;
+  const a = new Audio(BASE + "anuncio.mp3?v=2"); a.volume = 0.5;
   try {
     await a.play();
     $("#som-btn").textContent = "🔊 Som ativado ✓"; $("#som-btn").className = "on";
