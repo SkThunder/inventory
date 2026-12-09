@@ -105,7 +105,11 @@ async function fechar(automatico = false) {
     console.log("[Inventário] Enviando aviso de som de saída.");
 
     try {
-      await OBR.broadcast.sendMessage("inventario-saida-som", {});
+      await OBR.broadcast.sendMessage(
+  "inventario-saida-som",
+  {},
+  { destination: "LOCAL" }
+);
       console.log("[Inventário] Aviso enviado.");
     } catch (e) {
       console.error("[Inventário] Erro ao enviar aviso:", e);
