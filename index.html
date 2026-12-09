@@ -101,7 +101,7 @@
               <textarea id="f-uso" placeholder="Escreva livremente como o item é usado..."></textarea></div>
           </div>
           <label>Tipo</label>
-          <select id="f-tipo"></select>
+          <input id="f-tipo" type="text" placeholder="Escreva o tipo do item...">
           <label>Imagem</label>
           <div class="imgrow">
             <div id="prev">sem imagem</div>
@@ -276,7 +276,7 @@ function abrirForm(it) {
   $("#desc-ed").innerHTML = it ? sanitize(it.descricao) : "";
   $("#f-peso").value = it ? it.peso : 1;
   $("#f-uso").value = it ? (it.uso || "") : "";
-  $("#f-tipo").value = it ? it.tipo : TIPOS[0];
+  $("#f-tipo").value = it ? (it.tipo || "") : "";
   mostrarImg(it ? it.img : "");
   $("#v-bancolista").hidden = true; $("#form").hidden = false;
   $("#principal").scrollTop = 0;
@@ -366,7 +366,6 @@ function aba(qual) {
   $("#v-banco").hidden = qual !== "banco"; $("#v-lista").hidden = qual !== "lista";
 }
 
-for (const t of TIPOS) $("#f-tipo").append(h("option", { value: t }, t));
 $("#aba-banco").onclick = () => aba("banco");
 $("#aba-lista").onclick = () => aba("lista");
 $("#novo").onclick = () => abrirForm(null);
