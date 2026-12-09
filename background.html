@@ -6,7 +6,7 @@ import OBR from "https://esm.sh/@owlbear-rodeo/sdk@3";
 import { BASE, CH_ANUNCIO, MODAL_ANUNCIO } from "./shared.js";
 
 // Esta página fica sempre carregada, então é ela quem toca o som do anúncio.
-const som = new Audio("anuncio.mp3");
+const som = new Audio(BASE + "anuncio.mp3?v=2");
 som.preload = "auto";
 som.volume = 0.8;
 
