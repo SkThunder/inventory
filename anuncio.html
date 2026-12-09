@@ -7,21 +7,118 @@
 <title>Item</title>
 <link rel="stylesheet" href="shared.css">
 <style>
-  html, body { margin:0; height:100%; background:transparent; font-family:Georgia,'Times New Roman',serif; color:#eee; overflow:hidden; }
-  #ov { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
-        padding:24px 10vw 34px; background:radial-gradient(ellipse at center, rgba(22,24,36,.93), rgba(4,5,9,.97)); animation:entra .45s ease; }
-  @keyframes entra { from { opacity:0; transform:scale(1.03); } to { opacity:1; transform:none; } }
-  .rb { width:36px; height:36px; border:0; border-radius:50%; background:#ffffff1c; color:#fff; font-size:16px; cursor:pointer; }
-  .rb:hover { background:#ffffff40; } .rb.on { background:#fff; color:#111; }
-  #x { position:absolute; top:14px; right:16px; }
-  #tools { position:absolute; top:14px; left:16px; display:flex; align-items:center; gap:6px; }
-  #tools span { font:12px system-ui,sans-serif; color:#cfd2e2; min-width:34px; text-align:center; }
-  #nome { margin:0; text-align:center; font-size:clamp(22px,3.4vw,38px); letter-spacing:.07em; text-transform:uppercase; color:#fff; text-shadow:0 2px 18px #000; }
-  #meta { text-align:center; font:clamp(11px,1.3vw,14px) system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#80849a; }
-  #desc { max-width:700px; width:100%; max-height:28vh; overflow:auto; text-align:justify; hyphens:auto; font-size:clamp(14px,1.7vw,18px); line-height:1.55; color:#d6d8e4; padding:0 6px; }
+  html, body {
+    margin:0;
+    height:100%;
+    background:transparent;
+    font-family:Georgia,'Times New Roman',serif;
+    color:#eee;
+    overflow:hidden;
+  }
+
+  #ov {
+    position:fixed;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:24px 10vw 34px;
+    background:radial-gradient(ellipse at center, rgba(22,24,36,.93), rgba(4,5,9,.97));
+    animation:entra .45s ease;
+  }
+
+  @keyframes entra {
+    from { opacity:0; transform:scale(1.03); }
+    to { opacity:1; transform:none; }
+  }
+
+  .rb {
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:50%;
+    background:#ffffff1c;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+  }
+
+  .rb:hover { background:#ffffff40; }
+  .rb.on { background:#fff; color:#111; }
+
+  #x {
+    position:absolute;
+    top:14px;
+    right:16px;
+  }
+
+  #tools {
+    position:absolute;
+    top:14px;
+    left:16px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  #tools span {
+    font:12px system-ui,sans-serif;
+    color:#cfd2e2;
+    min-width:34px;
+    text-align:center;
+  }
+
+  #nome {
+    margin:0;
+    text-align:center;
+    font-size:clamp(22px,3.4vw,38px);
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:#fff;
+    text-shadow:0 2px 18px #000;
+  }
+
+  #meta {
+    text-align:center;
+    font:clamp(11px,1.3vw,14px) system-ui,sans-serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#80849a;
+  }
+
+  #desc {
+    max-width:700px;
+    width:100%;
+    max-height:28vh;
+    overflow:auto;
+    text-align:justify;
+    hyphens:auto;
+    font-size:clamp(14px,1.7vw,18px);
+    line-height:1.55;
+    color:#d6d8e4;
+    padding:0 6px;
+  }
+
   #desc b { color:#fff; }
-  #barra { position:absolute; left:0; right:0; bottom:0; height:5px; background:#ffffff1f; }
-  #prog { display:block; height:100%; width:100%; background:#fff; transform-origin:left; }
+
+  #barra {
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:5px;
+    background:#ffffff1f;
+  }
+
+  #prog {
+    display:block;
+    height:100%;
+    width:100%;
+    background:#fff;
+    transform-origin:left;
+  }
 
   /* modo lupa */
   .lupa { --hmax:62vh; }
@@ -29,25 +126,50 @@
   .lupa .holo-in { transform:none !important; filter:none !important; }
   .lupa .h-glow { display:none; }
   .lupa #desc { max-height:12vh; }
-  #lente { position:fixed; display:none; width:240px; height:240px; box-sizing:border-box; border:3px solid #fff; border-radius:50%;
-           background-color:#000; background-repeat:no-repeat; box-shadow:0 6px 28px #000c; pointer-events:none; z-index:20; }
+
+  #lente {
+    position:fixed;
+    display:none;
+    width:240px;
+    height:240px;
+    box-sizing:border-box;
+    border:3px solid #fff;
+    border-radius:50%;
+    background-color:#000;
+    background-repeat:no-repeat;
+    box-shadow:0 6px 28px #000c;
+    pointer-events:none;
+    z-index:20;
+  }
 </style>
 </head>
+
 <body>
+
 <div id="ov">
   <div id="tools" hidden>
     <button class="rb" id="lupa" title="Lupa (zoom para ler)">🔍</button>
-    <span id="zl-menos-wrap" hidden><button class="rb" id="zm" title="Diminuir zoom">−</button></span>
+    <span id="zl-menos-wrap" hidden>
+      <button class="rb" id="zm" title="Diminuir zoom">−</button>
+    </span>
     <span id="zlabel" hidden></span>
-    <span id="zl-mais-wrap" hidden><button class="rb" id="zp" title="Aumentar zoom">+</button></span>
+    <span id="zl-mais-wrap" hidden>
+      <button class="rb" id="zp" title="Aumentar zoom">+</button>
+    </span>
   </div>
+
   <button class="rb" id="x" title="Fechar">✕</button>
+
   <div id="img"></div>
   <h1 id="nome"></h1>
   <div id="meta"></div>
   <div id="desc"></div>
-  <div id="barra"><i id="prog"></i></div>
+
+  <div id="barra">
+    <i id="prog"></i>
+  </div>
 </div>
+
 <div id="lente"></div>
 
 <script type="module">
@@ -55,23 +177,30 @@ import OBR from "https://esm.sh/@owlbear-rodeo/sdk@3";
 import { MODAL_ANUNCIO, sanitize, holoHTML, initHolo } from "./shared.js";
 
 const $ = s => document.querySelector(s);
+
 const DURACAO = 8000;
 const ANTECEDENCIA_SAIDA = 500;
+
 let dados = {};
 
 try {
-  dados = JSON.parse(new URLSearchParams(location.search).get("d") || "{}");
+  dados = JSON.parse(
+    new URLSearchParams(location.search).get("d") || "{}"
+  );
 } catch (e) {}
 
 $("#nome").textContent = dados.nome || "";
 $("#desc").innerHTML = sanitize(dados.descricao || "");
 
 const partes = [];
+
 if (dados.tipo) partes.push(dados.tipo);
 if (dados.uso) partes.push(dados.uso);
+
 if (dados.peso !== undefined && dados.peso !== null) {
   partes.push("Peso " + String(dados.peso).replace(".", ","));
 }
+
 $("#meta").textContent = partes.join("  ·  ");
 
 const imgBox = $("#img");
@@ -83,7 +212,8 @@ if (temImg) {
   $("#tools").hidden = false;
 }
 
-/* ---- som ---- */
+/* ---- som de entrada ---- */
+
 if (new URLSearchParams(location.search).get("som") === "1") {
   const som = new Audio("anuncio.mp3");
   som.volume = 0.8;
@@ -96,10 +226,12 @@ if (new URLSearchParams(location.search).get("som") === "1") {
 }
 
 /* ---- fechar ---- */
+
 let fechado = false;
 
 async function fechar(automatico = false) {
   if (fechado) return;
+
   fechado = true;
 
   if (automatico) {
@@ -114,8 +246,10 @@ async function fechar(automatico = false) {
 
       console.log("[Inventário] Aviso enviado.");
 
-      // Aguarda meio segundo para o som começar antes de fechar.
-      await new Promise(resolve => setTimeout(resolve, ANTECEDENCIA_SAIDA));
+      // Aguarda o som começar antes de fechar o anúncio.
+      await new Promise(resolve =>
+        setTimeout(resolve, ANTECEDENCIA_SAIDA)
+      );
 
     } catch (e) {
       console.error("[Inventário] Erro ao enviar aviso:", e);
@@ -129,14 +263,7 @@ async function fechar(automatico = false) {
   }
 }
 
-  try {
-    await OBR.modal.close(MODAL_ANUNCIO);
-  } catch (e) {
-    console.error("[Inventário] Erro ao fechar anúncio:", e);
-  }
-}
-
-// Fechar manualmente não toca o som de saída
+// Fechar manualmente não toca o som de saída.
 $("#x").onclick = () => fechar();
 
 $("#ov").addEventListener("click", e => {
@@ -153,11 +280,15 @@ $("#ov").addEventListener("click", e => {
 });
 
 /* ---- lupa ---- */
-let lupa = false, zoom = 2.5;
+
+let lupa = false;
+let zoom = 2.5;
+
 const lente = $("#lente");
 
 const mostrarZoom = () => {
-  $("#zlabel").textContent = "×" + zoom.toFixed(1).replace(".", ",");
+  $("#zlabel").textContent =
+    "×" + zoom.toFixed(1).replace(".", ",");
 };
 
 function setZoom(z) {
@@ -167,10 +298,15 @@ function setZoom(z) {
 
 function setLupa(on) {
   lupa = on;
+
   $("#ov").classList.toggle("lupa", on);
   $("#lupa").classList.toggle("on", on);
 
-  for (const id of ["zl-menos-wrap", "zlabel", "zl-mais-wrap"]) {
+  for (const id of [
+    "zl-menos-wrap",
+    "zlabel",
+    "zl-mais-wrap"
+  ]) {
     $("#" + id).hidden = !on;
   }
 
@@ -187,22 +323,37 @@ imgBox.addEventListener("pointermove", e => {
 
   const base = imgBox.querySelector(".h-base");
   const r = base.getBoundingClientRect();
-  const x = e.clientX - r.left, y = e.clientY - r.top;
 
-  if (x < 0 || y < 0 || x > r.width || y > r.height) {
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+
+  if (
+    x < 0 ||
+    y < 0 ||
+    x > r.width ||
+    y > r.height
+  ) {
     lente.style.display = "none";
     return;
   }
 
-  const S = lente.offsetWidth, meio = lente.clientWidth / 2;
-  const subir = e.pointerType === "touch" ? S / 2 + 60 : 0;
+  const S = lente.offsetWidth;
+  const meio = lente.clientWidth / 2;
+
+  const subir = e.pointerType === "touch"
+    ? S / 2 + 60
+    : 0;
 
   lente.style.display = "block";
   lente.style.left = (e.clientX - S / 2) + "px";
   lente.style.top = (e.clientY - S / 2 - subir) + "px";
+
   lente.style.backgroundImage = `url("${dados.img}")`;
-  lente.style.backgroundSize = `${r.width * zoom}px ${r.height * zoom}px`;
-  lente.style.backgroundPosition = `${meio - x * zoom}px ${meio - y * zoom}px`;
+  lente.style.backgroundSize =
+    `${r.width * zoom}px ${r.height * zoom}px`;
+
+  lente.style.backgroundPosition =
+    `${meio - x * zoom}px ${meio - y * zoom}px`;
 });
 
 imgBox.addEventListener("pointerleave", () => {
@@ -213,16 +364,32 @@ imgBox.addEventListener("wheel", e => {
   if (!lupa) return;
 
   e.preventDefault();
-  setZoom(zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+
+  setZoom(
+    zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15)
+  );
 }, { passive: false });
 
 /* ---- contagem regressiva ---- */
-const prog = $("#prog");
-let decorrido = 0, ultimo = performance.now(), sobre = false;
 
-for (const el of [imgBox, $("#desc"), $("#tools")]) {
-  el.addEventListener("pointerenter", () => sobre = true);
-  el.addEventListener("pointerleave", () => sobre = false);
+const prog = $("#prog");
+
+let decorrido = 0;
+let ultimo = performance.now();
+let sobre = false;
+
+for (const el of [
+  imgBox,
+  $("#desc"),
+  $("#tools")
+]) {
+  el.addEventListener("pointerenter", () => {
+    sobre = true;
+  });
+
+  el.addEventListener("pointerleave", () => {
+    sobre = false;
+  });
 }
 
 (function tick(agora) {
@@ -234,8 +401,10 @@ for (const el of [imgBox, $("#desc"), $("#tools")]) {
 
   ultimo = agora;
 
-  prog.style.transform = `scaleX(${Math.max(0, 1 - decorrido / DURACAO)})`;
+  prog.style.transform =
+    `scaleX(${Math.max(0, 1 - decorrido / DURACAO)})`;
 
+  // Inicia o som 500 ms antes do fim da contagem.
   if (decorrido >= DURACAO - ANTECEDENCIA_SAIDA) {
     return fechar(true);
   }
@@ -244,6 +413,7 @@ for (const el of [imgBox, $("#desc"), $("#tools")]) {
 })(performance.now());
 
 OBR.onReady(() => {});
+
 </script>
 </body>
 </html>
