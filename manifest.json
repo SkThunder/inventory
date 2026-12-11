@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "manifest_version": 1,
   "description": "Banco de itens do mestre.",
-  "author": "eletrogames42",
+  "author": "@mestremxrpg no Youtube",
   "icon": "https://emixiszao.github.io/inventario-owlbear/icon.svg",
   "background_url": "https://emixiszao.github.io/inventario-owlbear/background.html",
   "action": {
@@ -12,11 +12,5 @@
     "popover": "https://emixiszao.github.io/inventario-owlbear/index.html",
     "width": 440,
     "height": 600
-  },
-  "permissions": [
-    {
-      "name": "clipboard-write",
-      "reason": "Copiar o nome e a descrição do item (com negrito) para colar no Cris"
-    }
-  ]
+  }
 }
