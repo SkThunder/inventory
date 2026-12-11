@@ -1,4 +1,4 @@
-export const BASE = "https://skthunder.github.io/inventory/";
+export const BASE = "https://eletrogames42.github.io/inventory/";
 export const K_LISTA = "com.inventario.ordem/lista";
 export const CH_ANUNCIO = "com.inventario.ordem/anuncio";
 export const MODAL_ANUNCIO = "com.inventario.ordem/anuncio-modal";
