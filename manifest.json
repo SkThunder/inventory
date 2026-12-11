@@ -3,16 +3,16 @@
   "version": "1.0.0",
   "manifest_version": 1,
   "description": "Banco de itens do mestre.",
-  "author": "@mestremxrpg no Youtube",
-  "icon": "https://skthunder.github.io/inventory/icon.svg",
-  "background_url": "https://skthunder.github.io/inventory/background.html",
-  "action": {
-    "title": "Inventário",
-    "icon": "https://skthunder.github.io/inventory/icon.svg",
-    "popover": "https://skthunder.github.io/inventory/index.html",
-    "width": 440,
-    "height": 600
-  },
+  "author": "eletrogames42",
+"icon": "https://eletrogames42.github.io/inventory/icon.svg",
+"background_url": "https://eletrogames42.github.io/inventory/background.html",
+"action": {
+  "title": "Inventário",
+  "icon": "https://eletrogames42.github.io/inventory/icon.svg",
+  "popover": "https://eletrogames42.github.io/inventory/index.html",
+  "width": 440,
+  "height": 600
+}
   "permissions": [
     {
       "name": "clipboard-write",
