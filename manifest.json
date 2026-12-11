@@ -1,16 +1,23 @@
+
 {
   "name": "Inventário - Ordem Paranormal",
   "version": "1.0.0",
   "manifest_version": 1,
   "description": "Banco de itens do mestre.",
   "author": "@mestremxrpg no Youtube",
-  "icon": "https://emixiszao.github.io/inventario-owlbear/icon.svg",
-  "background_url": "https://emixiszao.github.io/inventario-owlbear/background.html",
+  "icon": "https://eletrogames42.github.io/inventory/icon.svg",
+  "background_url": "https://eletrogames42.github.io/inventory/background.html",
   "action": {
     "title": "Inventário",
-    "icon": "https://emixiszao.github.io/inventario-owlbear/icon.svg",
-    "popover": "https://emixiszao.github.io/inventario-owlbear/index.html",
+    "icon": "https://eletrogames42.github.io/inventory/icon.svg",
+    "popover": "https://eletrogames42.github.io/inventory/index.html",
     "width": 440,
     "height": 600
-  }
+  },
+  "permissions": [
+    {
+      "name": "clipboard-write",
+      "reason": "Copiar o nome e a descrição do item (com negrito) para colar no Cris"
+    }
+  ]
 }
