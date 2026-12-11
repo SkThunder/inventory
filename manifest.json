@@ -4,15 +4,15 @@
   "manifest_version": 1,
   "description": "Banco de itens do mestre.",
   "author": "eletrogames42",
-"icon": "https://eletrogames42.github.io/inventory/icon.svg",
-"background_url": "https://eletrogames42.github.io/inventory/background.html",
-"action": {
-  "title": "Inventário",
-  "icon": "https://eletrogames42.github.io/inventory/icon.svg",
-  "popover": "https://eletrogames42.github.io/inventory/index.html",
-  "width": 440,
-  "height": 600
-}
+  "icon": "https://emixiszao.github.io/inventario-owlbear/icon.svg",
+  "background_url": "https://emixiszao.github.io/inventario-owlbear/background.html",
+  "action": {
+    "title": "Inventário",
+    "icon": "https://emixiszao.github.io/inventario-owlbear/icon.svg",
+    "popover": "https://emixiszao.github.io/inventario-owlbear/index.html",
+    "width": 440,
+    "height": 600
+  },
   "permissions": [
     {
       "name": "clipboard-write",
